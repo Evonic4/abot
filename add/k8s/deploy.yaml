@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  namespace: monitoring
+  name: abot-deployment
+spec:
+  selector:
+    matchLabels:
+      app: abot
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: abot
+    spec:
+      containers:
+      - name: abot
+        image: evonic/abot2:v0.81
+        imagePullPolicy: Always
+        resources:
+          limits:
+            cpu: "100m"
+            memory: "128Mi"
+          requests:
+            cpu: "50m"
+            memory: "64Mi"
+        ports:
+        - containerPort: 9444
+        volumeMounts:
+        - mountPath: /usr/share/abot2/settings.conf
+          name: abot-config
+          subPath: settings.conf
+      imagePullSecrets:
+        - name: devops-registry-secret
+      volumes:
+      - name: abot-config
+        configMap:
+          name: abot-config

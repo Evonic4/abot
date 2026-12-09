@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  namespace: monitoring
+  name: abot-service
+spec:
+  selector:
+    app: abot
+  ports:
+  - protocol: TCP
+    port: 9444
+    targetPort: 9444

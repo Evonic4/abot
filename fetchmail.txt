@@ -1,0 +1,4 @@
+set logfile /usr/share/abot2/mail/fetchmail.log
+set invisible
+set no bouncemail
+

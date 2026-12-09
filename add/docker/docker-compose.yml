@@ -1,0 +1,12 @@
+version: '3.8'
+
+services:
+  abot:
+    image: evonic/abot2:v0.81
+    container_name: abot
+    ports:
+      - 9444:9100
+    volumes:
+      - ./settings.conf:/usr/share/abot2/settings.conf
+#      - ./test.sh:/usr/share/abot2/sc/test.sh
+    restart: unless-stopped
